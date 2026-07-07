@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Houzefi KONDO MOUSSA — Développeur Full-Stack</title>
+<meta name="description" content="Portfolio de Houzefi KONDO MOUSSA, développeur full-stack freelance (React / Node.js) basé à Cotonou, Bénin.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#F7F7F4;
+    --ink:#12141A;
+    --slate:#5B6472;
+    --line:#DFDFDA;
+    --signal:#2A5DB0;
+    --signal-dark:#1E4483;
+    --panel:#0F1116;
+    --panel-line:#262B33;
+    --ok:#1F7A5C;
+    --radius:2px;
+    --maxw:1180px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(247,247,244,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 0;
+  }
+  .brand{
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
+  }
+  .brand .name{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:16px;
+  }
+  .brand .role{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--slate);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-top:2px;
+  }
+  .nav-links{
+    display:flex;
+    gap:32px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    color:var(--ink);
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%; height:1.5px;
+    background:var(--signal);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+
+  .nav-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--ink);
+    color:var(--paper);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+    padding:10px 18px;
+    border-radius:var(--radius);
+    transition:background 0.2s ease;
+  }
+  .nav-cta:hover{background:var(--signal-dark);}
+
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:88px 0 96px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ok);
+    margin-bottom:20px;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--ok);
+    box-shadow:0 0 0 3px rgba(31,122,92,0.15);
+  }
+  .hero h1{
+    font-size:48px;
+    font-weight:700;
+    line-height:1.08;
+  }
+  .hero h1 .accent{color:var(--signal);}
+  .hero p.lead{
+    margin-top:20px;
+    font-size:17px;
+    color:var(--slate);
+    max-width:46ch;
+  }
+  .hero-actions{
+    margin-top:32px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 22px;
+    border-radius:var(--radius);
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+    transition:all 0.2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--signal); color:#fff;}
+  .btn-primary:hover{background:var(--signal-dark);}
+  .btn-ghost{border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+
+  .hero-meta{
+    margin-top:40px;
+    display:flex;
+    gap:32px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--slate);
+  }
+  .hero-meta strong{
+    display:block;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:20px;
+    color:var(--ink);
+  }
+
+  /* Terminal card - signature element */
+  .term{
+    background:var(--panel);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 24px 48px -20px rgba(15,17,22,0.35);
+  }
+  .term-bar{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:12px 16px;
+    border-bottom:1px solid var(--panel-line);
+  }
+  .term-bar span{
+    width:9px;height:9px;border-radius:50%;
+    background:#3A404B;
+  }
+  .term-bar .label{
+    margin-left:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:#6B7280;
+    letter-spacing:0.05em;
+  }
+  .term-body{
+    padding:22px 20px 26px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13.5px;
+    line-height:1.9;
+    color:#C7CCD4;
+    min-height:210px;
+  }
+  .term-body .prompt{color:#6B7280;}
+  .term-body .out{color:#8FD3B0;}
+  .term-body .accent2{color:#7BA7EC;}
+  .cursor{
+    display:inline-block;
+    width:7px;height:14px;
+    background:#8FD3B0;
+    vertical-align:middle;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- Section shell ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:48px;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .section-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--signal);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+    display:block;
+  }
+  .section-head h2{
+    font-size:32px;
+    font-weight:600;
+  }
+  .section-head p{
+    color:var(--slate);
+    max-width:40ch;
+    font-size:15px;
+  }
+
+  /* ---------- About ---------- */
+  .about{border-bottom:1px solid var(--line);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+  }
+  .about p{color:var(--slate); margin-bottom:16px; max-width:60ch;}
+  .about p strong{color:var(--ink);}
+
+  .fact-list{
+    list-style:none;
+    margin:32px 0 0;
+    padding:0;
+    border-top:1px solid var(--line);
+  }
+  .fact-list li{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .fact-list .k{color:var(--slate);}
+  .fact-list .v{font-weight:600; font-family:'IBM Plex Mono',monospace; font-size:13px;}
+
+  /* ---------- Skills ---------- */
+  .skills{background:var(--paper); border-bottom:1px solid var(--line);}
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .skill-card{
+    background:var(--paper);
+    padding:32px;
+  }
+  .skill-card h3{
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .skill-card h3 .idx{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--signal);
+    border:1px solid var(--signal);
+    padding:2px 6px;
+    border-radius:3px;
+  }
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:6px 10px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    color:var(--ink);
+    background:#fff;
+  }
+
+  /* ---------- Experience timeline ---------- */
+  .exp{border-bottom:1px solid var(--line);}
+  .timeline{
+    border-left:2px solid var(--line);
+    margin-left:6px;
+  }
+  .tl-item{
+    position:relative;
+    padding:0 0 40px 32px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-7px; top:4px;
+    width:12px;height:12px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--signal);
+  }
+  .tl-date{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--signal);
+    margin-bottom:6px;
+    display:block;
+  }
+  .tl-item h3{font-size:18px; font-weight:600; margin-bottom:6px;}
+  .tl-item p{color:var(--slate); font-size:14.5px; max-width:65ch;}
+
+  /* ---------- Projects ---------- */
+  .projects{background:var(--paper); border-bottom:1px solid var(--line);}
+  .proj-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .proj-card{
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:var(--radius);
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .proj-card:hover{
+    border-color:var(--signal);
+    transform:translateY(-3px);
+  }
+  .proj-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--slate);
+    letter-spacing:0.08em;
+    margin-bottom:14px;
+  }
+  .proj-card h3{font-size:19px; font-weight:600; margin-bottom:10px;}
+  .proj-card p{color:var(--slate); font-size:14px; margin-bottom:18px; flex-grow:1;}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px;}
+  .proj-tags .tag{font-size:11px; padding:4px 8px;}
+  .proj-links{display:flex; gap:16px; font-size:13px; font-weight:600;}
+  .proj-links a{text-decoration:none; color:var(--signal); border-bottom:1px solid transparent;}
+  .proj-links a:hover{border-color:var(--signal);}
+
+  /* ---------- Contact ---------- */
+  .contact{padding:96px 0;}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .contact h2{font-size:36px; font-weight:600; line-height:1.15;}
+  .contact p.lead{color:var(--slate); margin-top:16px; max-width:44ch;}
+  .contact-list{list-style:none; margin:32px 0 0; padding:0;}
+  .contact-list li{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+  }
+  .contact-list li:last-child{border-bottom:1px solid var(--line);}
+  .contact-list .k{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--slate);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .contact-list .v{font-weight:600; font-size:15px;}
+  .copy-btn{
+    background:none; border:1px solid var(--line); border-radius:3px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    padding:6px 10px; cursor:pointer; color:var(--slate);
+    transition:all 0.2s ease;
+  }
+  .copy-btn:hover{border-color:var(--signal); color:var(--signal);}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 0;
+  }
+  .foot-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    color:var(--slate);
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--signal);
+    outline-offset:2px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:repeat(2,1fr);}
+    .skill-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:38px;}
+  }
+  @media (max-width: 640px){
+    .wrap{padding:0 20px;}
+    .nav-links, .nav-cta{display:none;}
+    .burger{display:block;}
+    .nav-links.open{
+      display:flex;
+      position:absolute;
+      top:100%; left:0; right:0;
+      flex-direction:column;
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      padding:20px;
+      gap:18px;
+    }
+    .proj-grid{grid-template-columns:1fr;}
+    .hero{padding:56px 0 64px;}
+    section{padding:64px 0;}
+    .hero-meta{flex-direction:column; gap:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#experience">Parcours</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="nav-cta">Me contacter</a>
+    <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Disponible pour de nouvelles missions</span>
+      <h1>Je conçois des applications web <span class="accent">robustes</span>, de l'idée à la mise en production.</h1>
+      <p class="lead">Développeur full-stack freelance basé à Cotonou, Bénin. J'accompagne startups, PME et organisations dans la création d'applications sur mesure — interfaces React soignées, API Node.js solides, infrastructure fiable.</p>
+      <div class="hero-actions">
+        <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+        <a href="#contact" class="btn btn-ghost">Discuter d'un projet</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>4 ans</strong> d'expérience freelance</div>
+        <div><strong>15+</strong> projets livrés</div>
+        <div><strong>React / Node</strong> stack principale</div>
+      </div>
+    </div>
+
+    <div class="term" role="img" aria-label="Terminal illustrant le profil de Houzefi : statut disponible, stack React, Node.js, PostgreSQL, 4 ans d'expérience">
+      <div class="term-bar">
+        <span></span><span></span><span></span>
+        <span class="label">profil.sh</span>
+      </div>
+      <div class="term-body mono" id="termBody"></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="apropos">
+  <div class="wrap about-grid">
+    <div>
+      <span class="section-tag">01 · À propos</span>
+      <h2>Un développeur qui livre, pas seulement qui code.</h2>
+    </div>
+    <div>
+      <p>Depuis <strong>4 ans</strong>, j'aide des entreprises et organisations à transformer leurs besoins métier en produits web fonctionnels. Mon approche : comprendre le problème avant d'écrire une ligne de code, proposer une architecture simple et maintenable, puis livrer par itérations courtes.</p>
+      <p>Je travaille aussi bien en autonomie complète sur des projets de A à Z qu'en renfort d'équipes techniques existantes, en m'intégrant à leurs outils et méthodes (Git, revue de code, tickets, déploiements continus).</p>
+      <ul class="fact-list">
+        <li><span class="k">Localisation</span><span class="v">Cotonou, Bénin</span></li>
+        <li><span class="k">Expérience</span><span class="v">4 ans en freelance</span></li>
+        <li><span class="k">Stack principale</span><span class="v">React · Node.js · PostgreSQL</span></li>
+        <li><span class="k">Mode de travail</span><span class="v">Remote / sur site</span></li>
+        <li><span class="k">Langues</span><span class="v">Français · Anglais professionnel</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="competences">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">02 · Compétences</span>
+        <h2>Une stack maîtrisée de bout en bout</h2>
+      </div>
+      <p>Du composant d'interface à la base de données, en passant par le déploiement.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3><span class="idx">FE</span> Frontend</h3>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">Redux</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="idx">BE</span> Backend</h3>
+        <div class="tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">NestJS</span>
+          <span class="tag">REST API</span>
+          <span class="tag">GraphQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="idx">DB</span> Données</h3>
+        <div class="tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Redis</span>
+          <span class="tag">Prisma</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="idx">OP</span> Outils &amp; DevOps</h3>
+        <div class="tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Git / GitHub</span>
+          <span class="tag">CI/CD</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Linux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">03 · Parcours</span>
+        <h2>Mon parcours professionnel</h2>
+      </div>
+      <p>Une progression continue vers l'autonomie technique et la gestion de projets complets.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-date">2022 — Aujourd'hui</span>
+        <h3>Développeur Full-Stack Freelance</h3>
+        <p>Missions pour des startups, PME et ONG : conception d'applications web, API et interfaces sur mesure. Responsable de bout en bout, de l'architecture au déploiement.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2021 — 2022</span>
+        <h3>Développeur Web Junior</h3>
+        <p>Première expérience professionnelle au sein d'une équipe technique : développement de fonctionnalités, correction de bugs, participation aux revues de code.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2020 — 2021</span>
+        <h3>Formation intensive en développement web</h3>
+        <p>Apprentissage approfondi des fondamentaux web (HTML, CSS, JavaScript) puis des frameworks modernes (React, Node.js) à travers des projets pratiques.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projets">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">04 · Projets</span>
+        <h2>Une sélection de projets récents</h2>
+      </div>
+      <p>Des projets réels, du cahier des charges à la mise en production.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-num">Projet 01</div>
+        <h3>NovaMarket</h3>
+        <p>Plateforme e-commerce multi-vendeurs : catalogue produits, paiement en ligne, tableau de bord vendeur et gestion des commandes en temps réel.</p>
+        <div class="proj-tags">
+          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Stripe</span>
+        </div>
+        <div class="proj-links">
+          <a href="#">Voir le site →</a>
+          <a href="#">Code source →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">Projet 02</div>
+        <h3>SuiviPro</h3>
+        <p>Application SaaS de gestion de projets pour PME : suivi des tâches, facturation clients et notifications en temps réel.</p>
+        <div class="proj-tags">
+          <span class="tag">Next.js</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+        </div>
+        <div class="proj-links">
+          <a href="#">Voir le site →</a>
+          <a href="#">Code source →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">Projet 03</div>
+        <h3>Associa Connect</h3>
+        <p>Plateforme de gestion pour ONG : inscription des bénévoles, organisation d'événements et collecte de dons en ligne.</p>
+        <div class="proj-tags">
+          <span class="tag">React</span><span class="tag">Express</span><span class="tag">MongoDB</span>
+        </div>
+        <div class="proj-links">
+          <a href="#">Voir le site →</a>
+          <a href="#">Code source →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="section-tag">05 · Contact</span>
+      <h2>Un projet en tête ? Parlons-en.</h2>
+      <p class="lead">Disponible pour des missions freelance, en remote ou sur site. Réponse sous 24 à 48h.</p>
+    </div>
+    <div>
+      <ul class="contact-list">
+        <li>
+          <span class="k">Email</span>
+          <span class="v" id="emailValue">houzefi.kondo@example.com</span>
+          <button class="copy-btn" onclick="copyText('houzefi.kondo@example.com', this)">Copier</button>
+        </li>
+        <li>
+          <span class="k">Téléphone</span>
+          <span class="v">+229 00 00 00 00</span>
+        </li>
+        <li>
+          <span class="k">LinkedIn</span>
+          <a class="v" href="#">linkedin.com/in/houzefi-kondo</a>
+        </li>
+        <li>
+          <span class="k">GitHub</span>
+          <a class="v" href="#">github.com/houzefi-kondo</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© 2026 Houzefi KONDO MOUSSA — Tous droits réservés.</span>
+    <span class="mono">Cotonou, Bénin</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const burger = document.getElementById('burgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Copy email
+  function copyText(text, btn){
+    const original = btn.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copié !';
+      setTimeout(() => btn.textContent = original, 1600);
+    }).catch(() => {
+      btn.textContent = 'Erreur';
+      setTimeout(() => btn.textContent = original, 1600);
+    });
+  }
+
+  // Terminal typing effect
+  const lines = [
+    { prompt: '$ whoami', out: 'Houzefi KONDO MOUSSA', cls: 'out' },
+    { prompt: '$ status', out: 'Disponible pour nouvelles missions', cls: 'out' },
+    { prompt: '$ stack --primary', out: 'React · Node.js · PostgreSQL', cls: 'accent2' },
+    { prompt: '$ experience', out: '4 ans en développement freelance', cls: 'accent2' },
+  ];
+
+  const termBody = document.getElementById('termBody');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderStatic(){
+    termBody.innerHTML = lines.map(l =>
+      `<div><span class="prompt">${l.prompt}</span></div><div class="${l.cls}">${l.out}</div>`
+    ).join('');
+  }
+
+  if (reduceMotion) {
+    renderStatic();
+  } else {
+    let lineIndex = 0;
+    function typeLine(){
+      if(lineIndex >= lines.length){
+        termBody.innerHTML += `<span class="cursor"></span>`;
+        return;
+      }
+      const l = lines[lineIndex];
+      const promptDiv = document.createElement('div');
+      const promptSpan = document.createElement('span');
+      promptSpan.className = 'prompt';
+      promptDiv.appendChild(promptSpan);
+      termBody.appendChild(promptDiv);
+
+      let i = 0;
+      const typePrompt = setInterval(() => {
+        promptSpan.textContent += l.prompt[i];
+        i++;
+        if(i >= l.prompt.length){
+          clearInterval(typePrompt);
+          setTimeout(() => {
+            const outDiv = document.createElement('div');
+            outDiv.className = l.cls;
+            termBody.appendChild(outDiv);
+            let j = 0;
+            const typeOut = setInterval(() => {
+              outDiv.textContent += l.out[j];
+              j++;
+              if(j >= l.out.length){
+                clearInterval(typeOut);
+                lineIndex++;
+                setTimeout(typeLine, 220);
+              }
+            }, 14);
+          }, 120);
+        }
+      }, 22);
+    }
+    typeLine();
+  }
+</script>
+
+</body>
+</html>
